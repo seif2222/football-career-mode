@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "ApiCache": {
+      "title": "API Cache",
+      "description": "Caches external API responses to save quota and improve speed.",
+      "type": "object",
+      "properties": {
+        "endpoint": { "type": "string" },
+        "responseJson": { "type": "string" },
+        "cachedAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["endpoint", "responseJson", "cachedAt", "expiresAt"]
+    },
+    "CareerSave": {
+      "title": "Career Save",
+      "description": "Stores user's career progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "clubId": { "type": "string" },
+        "clubName": { "type": "string" },
+        "season": { "type": "integer" },
+        "budget": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "clubId", "clubName", "season", "budget"]
+    }
+  },
+  "firestore": {
+    "api_cache/{cacheId}": {
+      "schema": { "$ref": "ApiCache" },
+      "description": "Cache for SoFIFA API calls."
+    },
+    "careers/{careerId}": {
+      "schema": { "$ref": "CareerSave" },
+      "description": "Main career save document."
+    }
+  }
+}
